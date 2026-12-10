@@ -659,7 +659,7 @@ def test_every_file_of_the_page_is_served_and_the_page_names_them(client):
         assert name in page
     for name, kind in (("md.js", "text/javascript; charset=utf-8"), ("timeline.js", "text/javascript; charset=utf-8"),
                        ("app.css", "text/css; charset=utf-8"),
-                       ("logo-on-dark.svg", "image/svg+xml")):
+                       ("favicon.svg", "image/svg+xml")):
         headers, body = client.raw("/" + name)
         assert headers["Content-Type"] == kind and len(body) > 1000
     # Styles may use embedded images or same-document SVG gradients, never external resources.

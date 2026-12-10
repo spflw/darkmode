@@ -1,47 +1,45 @@
 # darkmode
 
-A minimal `bash`-only coding-agent harness forked from [microsoft/FreeHand](https://github.com/microsoft/FreeHand), enhanced with multi-provider switching in both CLI and Web UI, `--system-prompt`, an interactive Web folder picker, clean text branding, and DeepSeek streaming fixes.
+A minimal `bash`-only coding-agent harness forked from [microsoft/FreeHand](https://github.com/microsoft/FreeHand), upgraded with multi-provider switching in CLI & Web UI, `--system-prompt` from file, an interactive Web folder picker, clean text branding, and DeepSeek streaming fixes.
 
-## Features
+## Install
 
-- **Pure FreeHand minimal runtime**: ~200-word runtime prompt, single `bash` tool with model-set timeouts, full model control over `transcript.json`, and turn meter.
-- **Multi-provider switching everywhere**:
-  - Switch between models across all configured providers/connections in CLI (`/model`, with provider labels shown on every model, banner, and footer) and inside active Web UI sessions (automatic transcript conversion across Responses, Anthropic Messages, and Chat Completions).
-- **Custom system prompt from file**:
-  - `--system-prompt path/to/prompt.md` works in CLI, `-p`, `web`, and `acp`.
-- **Web UI folder picker**: interactive folder browser + native OS picker (`Choose in Finder…` / `zenity` / `kdialog`) with full support for spaces in paths.
-- **Minimal web UI**: no splash/welcome animations; sidebar displays clean text branding (`darkmode`).
-- **DeepSeek / OpenAI-compatible streaming fix**: deduplicates repeated `function.name` chunks in `openai-chat` SSE streams.
+On macOS (Apple Silicon / Intel) or Linux (x64 / arm64):
 
-## Download Binary (macOS & Linux)
+```bash
+curl -LsSf https://raw.githubusercontent.com/spflw/darkmode/main/install.sh | sh
+```
 
-Prebuilt standalone single-file binaries are published on [GitHub Releases](https://github.com/spflw/darkmode/releases) for:
+The installer downloads the standalone binary from [GitHub Releases](https://github.com/spflw/darkmode/releases) into `~/.local/bin/darkmode` and verifies its SHA256 checksum. No Python or dependencies required.
+
+You can also download binaries directly from [Releases](https://github.com/spflw/darkmode/releases):
 - `darkmode-macos-arm64` (Apple Silicon)
 - `darkmode-macos-x64` (Intel Mac)
 - `darkmode-linux-x64`
 - `darkmode-linux-arm64`
 
-Example install (macOS Apple Silicon):
+## Quick start
 
 ```bash
-curl -LsSf https://github.com/spflw/darkmode/releases/latest/download/darkmode-macos-arm64 -o ~/.local/bin/darkmode
-chmod +x ~/.local/bin/darkmode
-```
-
-On macOS, if Gatekeeper warns on first run: `xattr -d com.apple.quarantine ~/.local/bin/darkmode`.
-
-## Usage
-
-```bash
-darkmode login                              # Sign in or add API keys
-darkmode                                    # Interactive CLI in current directory
-darkmode web                                # Browser interface
+darkmode login                              # Sign in (ChatGPT / OpenAI / Anthropic / DeepSeek / OpenRouter / etc.)
+cd your/project
+darkmode                                    # Interactive CLI
+darkmode web                                # Browser UI
 darkmode -p "fix the failing test"          # Headless mode
-darkmode --system-prompt ./prompt.md        # Custom system prompt from .md file
-darkmode --system-prompt ./prompt.md web    # Custom system prompt in Web UI
+darkmode --system-prompt ./prompt.md        # Custom system prompt from file
+darkmode --system-prompt ./prompt.md web    # Custom system prompt in Browser UI
 ```
 
-## Build from Source
+## Features
+
+- **Minimal FreeHand runtime**: ~200-word runtime description, single `bash` tool with model-set timeouts, self-managed `transcript.json`, and turn meter.
+- **Multi-provider switching everywhere**: switch models across all configured providers/connections in CLI (`/model`, with provider labels shown on every model, banner, and footer) and inside active Web UI sessions (automatic transcript conversion across OpenAI Responses, Anthropic Messages, and Chat Completions).
+- **Custom system prompt from file**: `--system-prompt path/to/prompt.md` works in CLI, `-p`, `web`, and `acp`.
+- **Web UI folder picker**: browse directories or open the native OS folder dialog (`Choose in Finder…` / `zenity` / `kdialog`), with proper handling of spaces in paths.
+- **Minimal Web UI**: no splash animations; clean text branding (`darkmode`).
+- **DeepSeek / OpenAI-compatible streaming fix**: deduplicates repeated `function.name` chunks in SSE streams.
+
+## Build from source
 
 ```bash
 git clone https://github.com/spflw/darkmode.git && cd darkmode
@@ -51,4 +49,4 @@ uv run darkmode
 
 ## License
 
-MIT — based on [microsoft/FreeHand](https://github.com/microsoft/FreeHand). See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT — forked from [microsoft/FreeHand](https://github.com/microsoft/FreeHand). See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
